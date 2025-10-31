@@ -12,10 +12,14 @@ conexion()
 
 app.use(express.urlencoded({extend:true}))
 app.set("view engine", "ejs")
+
+app.use(express.static("public"))
+
+
 app.use("/",rutas)
 
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, function(){
-  console.log("Aplicación en http://localhost:" + PORT);
+  console.log("Aplicación de BiblioJuegos en http://localhost:" + PORT);
 })
